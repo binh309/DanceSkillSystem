@@ -1,0 +1,5647 @@
+{
+  "schemaVersion": "1.0",
+  "skeleton": "h36m_17",
+  "poseType": "2d_fallback",
+  "sourceView": "left",
+  "coordinateSystem": "root_relative_right_handed",
+  "units": "normalized",
+  "normalization": {
+    "rootJoint": "pelvis",
+    "scaleMethod": "mean_bone_length",
+    "facingCanonicalized": false
+  },
+  "modelInfo": {
+    "pose2d": "spike-a2-fixture",
+    "pose3d": "none-2d-fallback"
+  },
+  "fps": 15.0,
+  "durationMs": 3000,
+  "frames": [
+    {
+      "index": 0,
+      "timeMs": 0,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.62494,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.62494,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "timeMs": 67,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "timeMs": 133,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "timeMs": 200,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "timeMs": 267,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "timeMs": 333,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "timeMs": 400,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "timeMs": 467,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "timeMs": 533,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "timeMs": 600,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "timeMs": 667,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "timeMs": 733,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "timeMs": 800,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "timeMs": 867,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "timeMs": 933,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "timeMs": 1000,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.64753,
+          "z": 0.0,
+          "confidence": 0.05
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.62494,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "timeMs": 1067,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.14159,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.50771,
+          "z": 0.0,
+          "confidence": 0.05
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.14159,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.46252,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "timeMs": 1133,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.03805,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.36789,
+          "z": 0.0,
+          "confidence": 0.05
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.03805,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.30721,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "timeMs": 1200,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.94376,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.22807,
+          "z": 0.0,
+          "confidence": 0.05
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.94376,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.16578,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "timeMs": 1267,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.86286,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.08824,
+          "z": 0.0,
+          "confidence": 0.05
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.86286,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.04441,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "timeMs": 1333,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.79886,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.05158,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.79886,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.05158,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "timeMs": 1400,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.75458,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.118,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.75458,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.118,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "timeMs": 1467,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.73194,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.15195,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.73194,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.15195,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "timeMs": 1533,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.73194,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.15195,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.73194,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.15195,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "timeMs": 1600,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.75458,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.118,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.75458,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.118,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "timeMs": 1667,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.79886,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": -0.05158,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.79886,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": -0.05158,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "timeMs": 1733,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.86286,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.04441,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.86286,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.04441,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "timeMs": 1800,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 0.94376,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.16578,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 0.94376,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.16578,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "timeMs": 1867,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.03805,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.30721,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.03805,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.30721,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "timeMs": 1933,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.14159,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.46252,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.14159,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.46252,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "timeMs": 2000,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.62494,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.24987,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.62494,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "timeMs": 2067,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "timeMs": 2133,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "timeMs": 2200,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "timeMs": 2267,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "timeMs": 2333,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "timeMs": 2400,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "timeMs": 2467,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "timeMs": 2533,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.7678,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.40182,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "timeMs": 2600,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.74516,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.36787,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "timeMs": 2667,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.70088,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.30145,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "timeMs": 2733,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.63688,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.20546,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "timeMs": 2800,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.55598,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 1.08409,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "timeMs": 2867,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.46169,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.94267,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "timeMs": 2933,
+      "joints": [
+        {
+          "name": "pelvis",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_hip",
+          "x": 0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_knee",
+          "x": 0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_ankle",
+          "x": 0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_hip",
+          "x": -0.49995,
+          "y": 0.0,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_knee",
+          "x": -0.54161,
+          "y": -1.70816,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_ankle",
+          "x": -0.54161,
+          "y": -3.37465,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "spine",
+          "x": 0.0,
+          "y": 0.98948,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "thorax",
+          "x": 0.0,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "neck",
+          "x": 0.0,
+          "y": 2.6039,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "head",
+          "x": 0.0,
+          "y": 2.81221,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_shoulder",
+          "x": -0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_elbow",
+          "x": -1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "left_wrist",
+          "x": -2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_shoulder",
+          "x": 0.79158,
+          "y": 1.97896,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_elbow",
+          "x": 1.62483,
+          "y": 1.35815,
+          "z": 0.0,
+          "confidence": 0.95
+        },
+        {
+          "name": "right_wrist",
+          "x": 2.24977,
+          "y": 0.78735,
+          "z": 0.0,
+          "confidence": 0.95
+        }
+      ]
+    }
+  ],
+  "views": null
+}
