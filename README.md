@@ -78,6 +78,21 @@ Verify it from another terminal:
 curl.exe http://127.0.0.1:8000/v1/health
 ```
 
+## 4. Verify backend-to-AI integration
+
+Keep the mock AI service running, then open another PowerShell window:
+
+```powershell
+cd backend
+$env:RUN_MOCK_AI_INTEGRATION='true'
+npm run test:ai-integration
+```
+
+This creates temporary teacher/student posts, runs the frozen reference and
+grading job flow, verifies the stored score and structured feedback, then
+removes the temporary database posts. AI artifacts are backend-owned under
+`backend/storage/ai-artifacts/` and are ignored by Git.
+
 ## Verification
 
 ```powershell

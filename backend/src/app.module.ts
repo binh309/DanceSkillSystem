@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module.ts';
 import { SettingsModule } from './settings/settings.module.ts';
 import { CoursesModule } from './courses/courses.module.ts';
 import { SearchModule } from './search/search.module.ts';
+import { AiJobsModule } from './ai-jobs/ai-jobs.module.ts';
 
 @Module({
     imports: [
@@ -19,6 +20,7 @@ import { SearchModule } from './search/search.module.ts';
             envFilePath: '.env',
         }),
         SearchModule,
+        AiJobsModule,
         PrismaModule,
         EventsModule,
         AuthModule,

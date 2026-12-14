@@ -59,10 +59,10 @@ Real checkpoint acceptance (`A1`/`A7`) remains independent of mock integration.
 | --- | --- | --- | --- |
 | C7 | Codex | DONE | Run PostgreSQL migrations and seed GV/HV/SystemBot users |
 | C8 | Codex | DONE | Make local media upload/download work without Cloudinary |
-| C9 | Codex | TODO | Add durable AI job/reference artifact records |
-| C10 | Codex | TODO | Implement reference/grading orchestration and polling |
-| C11 | Codex | TODO | Persist mock score/comment/detailMistakes/artifacts |
-| C12 | Codex | TODO | Add integration tests using mock AI |
+| C9 | Codex | DONE | Add durable AI job/reference artifact records |
+| C10 | Codex | DONE | Implement reference/grading orchestration and polling |
+| C11 | Codex | DONE | Persist mock score/comment/detailMistakes/artifacts |
+| C12 | Codex | DONE | Add integration tests using mock AI |
 
 Milestone M2: API-only upload-to-automatic-comment flow passes.
 

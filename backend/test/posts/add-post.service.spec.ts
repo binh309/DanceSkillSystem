@@ -7,8 +7,7 @@ import { ResponseCode } from '../../src/enums/response-code.enum.ts';
 import { UserRole, UserStatus } from '@prisma/client';
 import { ApiException } from '../../src/common/exceptions/api.exception.ts';
 import { MediaService } from '../../src/posts/media.service';
-
-const SYSTEM_BOT_USER_ID = '00000000-0000-0000-0000-000000000001';
+import { AiJobsService } from '../../src/ai-jobs/ai-jobs.service.ts';
 
 describe('PostsService - addPost', () => {
     let service: PostsService;
@@ -59,6 +58,11 @@ describe('PostsService - addPost', () => {
             .mockResolvedValue('http://download-url.com/thumbnail'),
     };
 
+    const mockAiJobsService = {
+        processReference: jest.fn().mockResolvedValue(undefined),
+        processGrading: jest.fn().mockResolvedValue(undefined),
+    };
+
     const mockFile = {
         buffer: Buffer.from('test'),
         originalname: 'test.mp4',
@@ -85,6 +89,10 @@ describe('PostsService - addPost', () => {
                 {
                     provide: MediaService,
                     useValue: mockMediaService,
+                },
+                {
+                    provide: AiJobsService,
+                    useValue: mockAiJobsService,
                 },
             ],
         }).compile();
@@ -287,105 +295,10 @@ describe('PostsService - addPost', () => {
     });
 
     describe('triggerPoseGrading', () => {
-        let originalFetch: typeof global.fetch;
-
-        beforeAll(() => {
-            originalFetch = global.fetch;
-        });
-
-        afterAll(() => {
-            global.fetch = originalFetch;
-        });
-
-        it('should trigger pose grading for left/right videos, calculate average, and create comment authored by student', async () => {
-            const studentPostMock = {
-                id: 'student-post-id',
-                exerciseId: 'teacher-exercise-id',
-                leftVideo: 'http://localhost:3000/it4788/videos/vid_student_left/stream',
-                rightVideo: 'http://localhost:3000/it4788/videos/vid_student_right/stream',
-                ownerId: 'student-id',
-            };
-            const teacherPostMock = {
-                id: 'teacher-exercise-id',
-                leftVideo: 'http://localhost:3000/it4788/videos/vid_teacher_left/stream',
-                rightVideo: 'http://localhost:3000/it4788/videos/vid_teacher_right/stream',
-                ownerId: 'teacher-id',
-            };
-
-            mockPrisma.post.findUnique
-                .mockResolvedValueOnce(studentPostMock)
-                .mockResolvedValueOnce(teacherPostMock);
-
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            (mockPrisma as any).comment = {
-                create: jest.fn().mockResolvedValue({ id: 'comment-id' }),
-            };
-
-            const mockFetch = jest.fn();
-            mockFetch.mockResolvedValueOnce({
-                ok: true,
-                json: () => Promise.resolve({ job_id: 'job-left', status: 'queued' }),
-            } as Response);
-            mockFetch.mockResolvedValueOnce({
-                ok: true,
-                json: () =>
-                    Promise.resolve({
-                        status: 'success',
-                        job_output: { score: 8.0, raw_distance: 0.2 },
-                    }),
-            } as Response);
-            mockFetch.mockResolvedValueOnce({
-                ok: true,
-                json: () => Promise.resolve({ job_id: 'job-right', status: 'queued' }),
-            } as Response);
-            mockFetch.mockResolvedValueOnce({
-                ok: true,
-                json: () =>
-                    Promise.resolve({
-                        status: 'success',
-                        job_output: { score: 9.0, raw_distance: 0.1 },
-                    }),
-            } as Response);
-
-            global.fetch = mockFetch;
-
+        it('delegates grading to the frozen v0.1 AI job workflow', async () => {
             await service.triggerPoseGrading('student-post-id');
 
-            expect(mockFetch).toHaveBeenCalledTimes(4);
-
-            expect(mockFetch).toHaveBeenNthCalledWith(
-                1,
-                expect.stringContaining('/v1/pose-grade/jobs'),
-                expect.objectContaining({
-                    method: 'POST',
-                    body: JSON.stringify({
-                        source_video_id_a: 'vid_teacher_left',
-                        source_video_id_b: 'vid_student_left',
-                    }),
-                }),
-            );
-
-            expect(mockFetch).toHaveBeenNthCalledWith(
-                3,
-                expect.stringContaining('/v1/pose-grade/jobs'),
-                expect.objectContaining({
-                    method: 'POST',
-                    body: JSON.stringify({
-                        source_video_id_a: 'vid_teacher_right',
-                        source_video_id_b: 'vid_student_right',
-                    }),
-                }),
-            );
-
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            expect((mockPrisma as any).comment.create).toHaveBeenCalledWith({
-                data: {
-                    postId: 'student-post-id',
-                    authorId: SYSTEM_BOT_USER_ID,
-                    score: '8.5',
-                    detailMistakes: 'Left video raw distance: 0.2. Right video raw distance: 0.1.',
-                },
-            });
-        }, 15000);
+            expect(mockAiJobsService.processGrading).toHaveBeenCalledWith('student-post-id', false);
+        });
     });
 });

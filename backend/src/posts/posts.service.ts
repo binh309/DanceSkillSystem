@@ -4,11 +4,11 @@ import { Prisma, Post, User } from '@prisma/client';
 import { ResponseCode } from '../enums/response-code.enum';
 import { IPostQuery, IPostCommand, PostResponse } from './posts.interfaces.ts';
 import { ApiException } from '../common/exceptions/api.exception.ts';
-import { ConfigService } from '@nestjs/config';
 
 import { MediaService } from './media.service';
 import { EventsGateway } from '../events/events.gateway.ts';
 import { SearchService } from '../search/search.service.ts';
+import { AiJobsService } from '../ai-jobs/ai-jobs.service.ts';
 import 'multer';
 
 // Fixed UUID of the system bot user seeded via migration.
@@ -27,7 +27,7 @@ export class PostsService implements IPostQuery, IPostCommand {
         private mediaService: MediaService,
         private eventsGateway: EventsGateway,
         private searchService: SearchService,
-        @Optional() private readonly configService?: ConfigService,
+        @Optional() private readonly aiJobsService?: AiJobsService,
     ) {}
 
     async addPost(
@@ -164,6 +164,12 @@ export class PostsService implements IPostQuery, IPostCommand {
         if (user.role === 'HV' && post.exerciseId) {
             this.triggerPoseGrading(post.id).catch((err) => {
                 console.error('[PoseGrade] Background grading initialization failed:', err);
+            });
+        }
+
+        if (user.role === 'GV' && this.aiJobsService) {
+            this.aiJobsService.processReference(post.id).catch((err) => {
+                console.error('[PoseGrade] Background reference initialization failed:', err);
             });
         }
 
@@ -1528,232 +1534,11 @@ export class PostsService implements IPostQuery, IPostCommand {
         return {};
     }
 
-    private extractVideoId(url: string | null | undefined): string | null {
-        if (!url) {
-            return null;
+    async triggerPoseGrading(studentPostId: string, explicitRetry = false): Promise<void> {
+        if (!this.aiJobsService) {
+            throw new Error('AI jobs service is not available');
         }
-        const match = url.match(/\/videos\/([^/]+)/);
-        return match ? match[1] : null;
-    }
-
-    private async runGradingJob(
-        baseUrl: string,
-        apiKey: string,
-        subject: string,
-        teacherVideoId: string,
-        studentVideoId: string,
-    ): Promise<{ score: number; rawDistance: number }> {
-        const response = await fetch(`${baseUrl}/v1/pose-grade/jobs`, {
-            method: 'POST',
-            headers: {
-                accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-WHAM-Subject': subject,
-                'X-WHAM-Api-Key': apiKey,
-            },
-            body: JSON.stringify({
-                source_video_id_a: teacherVideoId,
-                source_video_id_b: studentVideoId,
-            }),
-        });
-
-        if (!response.ok) {
-            const errorText = await response.text();
-            let parsedError = errorText;
-            try {
-                const parsed = JSON.parse(errorText) as unknown;
-                if (parsed && typeof parsed === 'object') {
-                    const parsedRecord = parsed as Record<string, unknown>;
-                    parsedError =
-                        (typeof parsedRecord.error === 'string' ? parsedRecord.error : null) ||
-                        (typeof parsedRecord.message === 'string' ? parsedRecord.message : null) ||
-                        errorText;
-                }
-            } catch {
-                // Keep original text
-            }
-            throw new Error(parsedError);
-        }
-
-        const jobData = (await response.json()) as { job_id: string; status: string };
-        const jobId = jobData.job_id;
-
-        let attempts = 0;
-        const maxAttempts = 3;
-        let success = false;
-        let score = 0;
-        let rawDistance = 0;
-
-        while (attempts < maxAttempts) {
-            attempts++;
-            await new Promise((resolve) => setTimeout(resolve, 3000));
-
-            const checkResponse = await fetch(`${baseUrl}/v1/jobs/${jobId}`, {
-                method: 'GET',
-                headers: {
-                    accept: 'application/json',
-                    'X-WHAM-Subject': subject,
-                    'X-WHAM-Api-Key': apiKey,
-                },
-            });
-
-            if (!checkResponse.ok) {
-                console.error(`[PoseGrade] Error checking job status: ${checkResponse.statusText}`);
-                continue;
-            }
-
-            const checkData = (await checkResponse.json()) as {
-                status: string;
-                job_output?: { score?: number; raw_distance?: number };
-                error_summary?: string;
-            };
-
-            // eslint-disable-next-line no-console
-            console.log(
-                `[PoseGrade] Checking job ${jobId} status, attempt ${attempts}/${maxAttempts}: ${checkData.status}`,
-            );
-
-            if (checkData.status === 'success') {
-                success = true;
-                score = checkData.job_output?.score ?? 0;
-                rawDistance = checkData.job_output?.raw_distance ?? 0;
-                break;
-            } else if (checkData.status === 'failed') {
-                console.error(`[PoseGrade] Job ${jobId} failed on server.`);
-                let errMsg = checkData.error_summary || 'Job failed on server';
-                try {
-                    const parsed = JSON.parse(errMsg) as Record<string, unknown>;
-                    if (parsed && typeof parsed.error === 'string') {
-                        errMsg = parsed.error;
-                    }
-                } catch {
-                    // Keep original
-                }
-                throw new Error(errMsg);
-            }
-        }
-
-        if (!success) {
-            throw new Error(`Job ${jobId} did not complete successfully.`);
-        }
-
-        return { score, rawDistance };
-    }
-
-    async triggerPoseGrading(studentPostId: string): Promise<void> {
-        const studentPost = await this.prisma.post.findUnique({
-            where: { id: studentPostId },
-        });
-
-        if (!studentPost || !studentPost.exerciseId) {
-            // eslint-disable-next-line no-console
-            console.log(
-                `[PoseGrade] Post ${studentPostId} is not a student submission or not found.`,
-            );
-            return;
-        }
-
-        const exercisePost = await this.prisma.post.findUnique({
-            where: { id: studentPost.exerciseId },
-        });
-
-        if (!exercisePost) {
-            // eslint-disable-next-line no-console
-            console.log(`[PoseGrade] Exercise post ${studentPost.exerciseId} not found.`);
-            return;
-        }
-
-        const studentLeftVideoId = this.extractVideoId(studentPost.leftVideo);
-        const studentRightVideoId = this.extractVideoId(studentPost.rightVideo);
-        const teacherLeftVideoId = this.extractVideoId(exercisePost.leftVideo);
-        const teacherRightVideoId = this.extractVideoId(exercisePost.rightVideo);
-
-        if (
-            !studentLeftVideoId ||
-            !studentRightVideoId ||
-            !teacherLeftVideoId ||
-            !teacherRightVideoId
-        ) {
-            // eslint-disable-next-line no-console
-            console.log(
-                `[PoseGrade] Could not extract all required video IDs for student post ${studentPostId}`,
-            );
-            return;
-        }
-
-        const baseUrl =
-            this.configService?.get<string>('MEDIA_BASE_URL') ||
-            process.env.MEDIA_BASE_URL ||
-            'http://localhost:8000';
-        const apiKey =
-            this.configService?.get<string>('MEDIA_API_KEY') ||
-            process.env.MEDIA_API_KEY ||
-            'default_key';
-        const subject =
-            this.configService?.get<string>('MEDIA_API_SUBJECT') ||
-            process.env.MEDIA_API_SUBJECT ||
-            'default_subject';
-
-        try {
-            // eslint-disable-next-line no-console
-            console.log(`[PoseGrade] Submitting sequential jobs for student post ${studentPostId}`);
-
-            // Run grading jobs sequentially to prevent server / GPU overload
-            const leftResult = await this.runGradingJob(
-                baseUrl,
-                apiKey,
-                subject,
-                teacherLeftVideoId,
-                studentLeftVideoId,
-            );
-            const rightResult = await this.runGradingJob(
-                baseUrl,
-                apiKey,
-                subject,
-                teacherRightVideoId,
-                studentRightVideoId,
-            );
-
-            const averageScore = (leftResult.score + rightResult.score) / 2;
-            // eslint-disable-next-line no-console
-            console.log(
-                `[PoseGrade] Both jobs successful! Left Score: ${leftResult.score}, Right Score: ${rightResult.score}, Avg: ${averageScore}`,
-            );
-
-            // Create the comment on the student's post authored by the system bot user
-            await this.prisma.comment.create({
-                data: {
-                    postId: studentPostId,
-                    authorId: SYSTEM_BOT_USER_ID,
-                    score: averageScore.toString(),
-                    detailMistakes: `Left video raw distance: ${leftResult.rawDistance}. Right video raw distance: ${rightResult.rawDistance}.`,
-                },
-            });
-
-            // eslint-disable-next-line no-console
-            console.log(
-                `[PoseGrade] Successfully saved AI grading comment for post ${studentPostId}`,
-            );
-        } catch (error) {
-            console.error('[PoseGrade] Failed to complete pose grading:', error);
-
-            const commentContent =
-                'There are no longer any instances available with the requested specifications. Please refresh and try again.';
-
-            try {
-                await this.prisma.comment.create({
-                    data: {
-                        postId: studentPostId,
-                        authorId: SYSTEM_BOT_USER_ID,
-                        content: commentContent,
-                    },
-                });
-                // eslint-disable-next-line no-console
-                console.log(`[PoseGrade] Saved error comment for post ${studentPostId}`);
-            } catch (commentError) {
-                console.error('[PoseGrade] Failed to save error comment:', commentError);
-            }
-        }
+        await this.aiJobsService.processGrading(studentPostId, explicitRetry);
     }
 
     async regradePost(token: string, postId: string) {
@@ -1776,7 +1561,7 @@ export class PostsService implements IPostQuery, IPostCommand {
         });
 
         // Re-trigger grading in background
-        this.triggerPoseGrading(postId).catch((err) => {
+        this.triggerPoseGrading(postId, true).catch((err) => {
             console.error('[PoseGrade] Background regrade failed:', err);
         });
 
