@@ -74,21 +74,23 @@ joint review before becoming accepted.
 - Reason: TCPFormer, WHAM/GVHMR, and two-view fusion have different setup and
   resource risks. The backend contract must survive a model change.
 
-## D-009 — Provisional real-mode baseline is YOLO-pose + TCPFormer
+## D-009 — Real-mode baseline is YOLO-pose + TCPFormer
 
-- Status: Provisional; gated by Spike A1
-- Decision: Start with a lightweight YOLO-pose detector and the official
-  TCPFormer 2D-to-3D temporal lifter. Use an 81-frame checkpoint first if it is
-  compatible with the canonical input pipeline.
+- Status: Accepted; validated by Colab Spike A1
+- Decision: Use `yolo11s-pose.pt` for Pose2D and the official
+  `AsukaCamellia/TCPFormer` `MemoryInducedTransformer` with
+  `TCPFormer_h36m_81_405.pth.tr`, `TCPFormer_h36m_81.yaml`, clip length 81,
+  and target FPS 15 for Pose3D lifting.
 - Verified facts: the official TCPFormer implementation is MIT-licensed and
   documents Python 3.10, PyTorch 2.2.1, and CUDA 12.1. It evaluates pretrained
   81/243-frame checkpoints on Human3.6M/MPI-INF-3DHP-style inputs.
-- Not yet verified: actual Colab runtime VRAM, selected checkpoint compatibility,
-  in-the-wild quality, and end-to-end latency. No fixed GPU/VRAM claim is
-  accepted until measured by A1.
-- Acceptance gate: one supplied exercise video completes in Colab without OOM,
-  emits valid H36M-17 frames, and the same fixture is later reproduced on the
-  final local GPU machine.
+- Evidence: Spike A1 completed on a Colab Tesla T4 with an 8-second, 120-frame,
+  960×540 video. Reported peak VRAM was 229.35 MB; warm stages were 1.40 s
+  sampling, 1.48 s Pose2D, 0.56 s Pose3D, and 0.015 s DTW/scoring. Cold start
+  plus two clips was 13.06 s. The run emitted canonical H36M-17 3D pose,
+  score 88.5, benchmark JSON, result JSON, self-contained HTML, and ZIP.
+- Remaining portability gate: reproduce the fixture on the final local GPU
+  machine under C18. This does not block backend/mock development.
 - Fallback: retain Pose2D + angle/DTW grading and a precomputed Pose3D fixture
   while fixing the lifter. WHAM/GVHMR is not the first two-week dependency.
 
@@ -120,12 +122,13 @@ joint review before becoming accepted.
 
 ## D-013 — Canonical pose is versioned H36M-17
 
-- Status: Accepted at schema/mapper level; checkpoint verification pending A1
+- Status: Accepted; schema, mapper, checkpoint, and real output validated
 - Decision: Exchange root-relative normalized `h36m_17` pose JSON. Every frame
   has a fixed ordered set of 17 named joints plus confidence.
 - Reason: TCPFormer checkpoints are based on Human3.6M-style 3D estimation.
-- Evidence: A2 mapper fixtures and contract tests pass. Exact checkpoint
-  preprocessing and output plausibility remain part of A1/A7 validation.
+- Evidence: A2 mapper fixtures and contract tests pass; A1/A7 produced
+  `poseType: "3d"` with the expected canonical `h36m_17` output using the
+  official 81-frame TCPFormer checkpoint.
 
 ## D-014 — Store structured grading details in existing text column
 
@@ -200,6 +203,5 @@ joint review before becoming accepted.
 
 - Whether the crossed-out 10-second minimum is still required by the lecturer.
 - Exact teacher/reference edit behavior after student submissions exist.
-- Colab A1 result, TCPFormer checkpoint, and canonical preprocessing.
 - Final friend's-GPU operating system, GPU model/VRAM, and local setup result.
 - Empirical validation/tuning of the accepted initial score thresholds.

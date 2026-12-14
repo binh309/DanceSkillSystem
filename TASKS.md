@@ -27,13 +27,13 @@ Legend: `TODO`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
 
 | ID | Priority | Owner | Status | Task | Done when |
 | --- | --- | --- | --- | --- | --- |
-| A1 | P0 | Antigravity/User | TODO | Run portable TCPFormer spike in Colab | One real clip runs; actual GPU, VRAM, latency, checkpoint and input shape exported |
+| A1 | P0 | Antigravity/User | DONE | Run portable TCPFormer spike in Colab | Tesla T4 benchmark exported with VRAM, latency, checkpoint and validated artifacts |
 | A2 | P0 | Antigravity | DONE | Verify COCO-17 to H36M-17 conversion | Fixture produces plausible fixed-order 3D joints |
 | U1 | P0 | User | TODO | Prepare videos | One GV/HV pair plus one invalid/no-person case available |
 | C2 | P0 | Codex | TODO | Reused backend startup audit | Dependencies, migrations, media flow, tests and removable cloud deps documented |
 
-If A1 fails, activate the Pose2D/DTW fallback immediately; do not spend more
-than the agreed spike window before continuing the vertical slice.
+A1 passed. Keep the Pose2D/DTW fallback as an offline recovery mode, not the
+primary real pipeline.
 
 ## 4. Delivery plan
 
@@ -84,7 +84,7 @@ Milestone M3: complete browser demo against mock AI.
 | --- | --- | --- | --- |
 | A5 | Antigravity | DONE | Video validation, download, sampling, person selection |
 | A6 | Antigravity | DONE | Pose2D adapter and canonical mapping |
-| A7 | Antigravity | REVIEW | TCPFormer adapter or documented fallback; run real checkpoint in Colab A1 |
+| A7 | Antigravity | DONE | TCPFormer official 81-frame checkpoint adapter plus documented fallback |
 | A8 | Antigravity | DONE | Normalization, DTW, explainable score, mistakes/timeline |
 | A9 | Antigravity | DONE | HTML/result/pose/ZIP renderers |
 | A10 | Antigravity | DONE | Queue concurrency=1 and interrupted-job recovery |
@@ -122,11 +122,17 @@ Milestone M6: two consecutive rehearsals complete without manual database edits.
 - On 2026-12-14, Codex independently ran all `ai-service` tests with a
   workspace-local pytest temporary directory: **27 passed, 1 deprecation
   warning**.
+- Commit `35ae698` is on `master`/`origin/master` and is limited to
+  `ai-service/`. The same **27/27** suite was reported passing on Colab Linux.
+- Colab Spike A1 passed on Tesla T4 using YOLO11s-pose and official TCPFormer:
+  229.35 MB reported peak VRAM, approximately 3.45 seconds warm processing per
+  8-second clip, 13.06 seconds cold start plus two clips, and validated 3D
+  H36M-17/result/HTML/ZIP outputs.
 - The seven-cell Colab notebook is a thin launcher/test harness.
 - Core and spike modules contain no Colab-specific `/content` paths and add no
   tunnel integration.
-- `A1` and final `A7` acceptance remain open until the user runs the notebook
-  with real videos and a real TCPFormer checkpoint on a Colab GPU.
+- `U1` real dance-pair threshold tuning, `A11` edge-case clips, and `C18` final
+  local-GPU migration remain open; they do not block `C2–C17`.
 
 ## 6. Backlog after P0
 
