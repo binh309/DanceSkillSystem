@@ -266,25 +266,35 @@ describe('PostsService - addPost', () => {
         ).rejects.toThrow('DB failure');
     });
 
-    it('Thiếu left_video trả về MISSING_PARAMETER', async () => {
+    it('accepts a right-only monocular submission', async () => {
         mockPrisma.user.findFirst.mockResolvedValue(mockTeacher);
 
-        const call = () =>
-            service.addPost('teacher-token', undefined, mockFile, 'content', 'slave-1');
+        mockPrisma.post.create.mockResolvedValue({ id: 'right-only-post' });
 
-        await expect(call()).rejects.toThrow(ApiException);
-        try {
-            await call();
-        } catch (e) {
-            expect((e as ApiException).code).toBe(ResponseCode.MISSING_PARAMETER);
-        }
+        await expect(
+            service.addPost('teacher-token', undefined, mockFile, 'content', 'slave-1'),
+        ).resolves.toEqual({ id: 'right-only-post' });
+
+        expect(mockPrisma.post.create).toHaveBeenCalled();
     });
 
-    it('Thiếu right_video trả về MISSING_PARAMETER', async () => {
+    it('accepts a left-only monocular submission', async () => {
+        mockPrisma.user.findFirst.mockResolvedValue(mockTeacher);
+
+        mockPrisma.post.create.mockResolvedValue({ id: 'left-only-post' });
+
+        await expect(
+            service.addPost('teacher-token', mockFile, undefined, 'content', 'slave-1'),
+        ).resolves.toEqual({ id: 'left-only-post' });
+
+        expect(mockPrisma.post.create).toHaveBeenCalled();
+    });
+
+    it('rejects a submission with no video views', async () => {
         mockPrisma.user.findFirst.mockResolvedValue(mockTeacher);
 
         const call = () =>
-            service.addPost('teacher-token', mockFile, undefined, 'content', 'slave-1');
+            service.addPost('teacher-token', undefined, undefined, 'content', 'slave-1');
 
         await expect(call()).rejects.toThrow(ApiException);
         try {

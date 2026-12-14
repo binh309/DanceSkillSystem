@@ -128,6 +128,21 @@ describe('AiJobsService', () => {
         const saved = prisma.referenceArtifact.upsert.mock.calls[0][0].create;
         expect(fs.existsSync(saved.pose3dPath)).toBe(true);
         expect(fs.existsSync(saved.reportZipPath)).toBe(true);
+        const jobUpdates = prisma.aiJob.update.mock.calls.map(
+            (call: [{ data: Record<string, unknown> }]) => call[0].data,
+        );
+        expect(jobUpdates).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({ status: 'processing', stage: 'reporting', progress: 99 }),
+                expect.objectContaining({
+                    status: 'completed',
+                    stage: 'completed',
+                    progress: 100,
+                    reportHtmlPath: expect.any(String),
+                    reportZipPath: expect.any(String),
+                }),
+            ]),
+        );
     });
 
     it('grades a submission and stores structured feedback in detailMistakes', async () => {

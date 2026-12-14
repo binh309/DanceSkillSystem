@@ -78,7 +78,25 @@ Verify it from another terminal:
 curl.exe http://127.0.0.1:8000/v1/health
 ```
 
-## 4. Verify backend-to-AI integration
+## 4. Run the frontend
+
+Keep the backend and AI service running, then open a third PowerShell window:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`. The login screen includes the seeded teacher and
+student accounts. Teachers can upload a one- or two-view reference; students
+can select it, upload a performance, follow AI progress, retry a failed grading
+job, and open the stored HTML/ZIP report.
+
+Set `VITE_API_BASE_URL` only when the backend is not available at the default
+`http://127.0.0.1:3000/it4788` address. See `frontend/.env.example`.
+
+## 5. Verify backend-to-AI integration
 
 Keep the mock AI service running, then open another PowerShell window:
 
@@ -106,6 +124,11 @@ npm test -- --runInBand
 ```powershell
 cd ai-service
 .\.venv\Scripts\python.exe -m pytest -v
+```
+
+```powershell
+cd frontend
+npm run build
 ```
 
 Architecture and contract details are in `ARCHITECTURE.md`, `API_CONTRACT.md`,

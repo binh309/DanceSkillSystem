@@ -42,7 +42,7 @@ primary real pipeline.
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
 | C3 | Codex | DONE | Import Mercari-server into `backend/` with source history/reference documented |
-| C4 | Codex | TODO | Create `frontend/` React/Vite skeleton |
+| C4 | Codex | DONE | Create `frontend/` React/Vite skeleton |
 | A3 | Antigravity | DONE | Create FastAPI `ai-service/` skeleton with health/job/artifact routes |
 | A4 | Antigravity | DONE | Implement deterministic `AI_MODE=mock` lifecycle and fixtures |
 | C5 | Codex | DONE | Add environment examples without secrets |
@@ -70,13 +70,18 @@ Milestone M2: API-only upload-to-automatic-comment flow passes.
 
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
-| C13 | Codex | TODO | Login and GV/HV navigation |
-| C14 | Codex | TODO | Teacher create/reference upload page |
-| C15 | Codex | TODO | Student exercise list and submission page |
-| C16 | Codex | TODO | Processing progress and retry/error UI |
-| C17 | Codex | TODO | Score, mistakes, timeline, and report view |
+| C13 | Codex | DONE | Login and GV/HV navigation |
+| C14 | Codex | DONE | Teacher create/reference upload page |
+| C15 | Codex | DONE | Student exercise list and submission page |
+| C16 | Codex | DONE | Processing progress and retry/error UI |
+| C17 | Codex | DONE | Score, mistakes, timeline, and report view |
 
 Milestone M3: complete browser demo against mock AI.
+
+M3 verified locally on 2026-12-14: production frontend build passed and the
+seeded GV/HV flow completed right-only reference upload, left-only student
+submission, progress polling, score generation, durable HTML/ZIP storage, and
+authenticated HTTP 200 report retrieval against `AI_MODE=mock`.
 
 ### Days 7–9 — real AI MVP
 

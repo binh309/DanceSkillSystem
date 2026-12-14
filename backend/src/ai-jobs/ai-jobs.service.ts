@@ -209,12 +209,15 @@ export class AiJobsService {
                     );
                 }
                 const result = (await statusResponse.json()) as JobResponse;
+                const isFinalizingArtifacts = result.status === 'completed';
                 await this.prisma.aiJob.update({
                     where: { id: stored.id },
                     data: {
-                        status: result.status,
-                        stage: result.stage,
-                        progress: result.progress,
+                        // Do not expose "completed" until every artifact is durably stored.
+                        // Otherwise clients can stop polling before report paths are available.
+                        status: isFinalizingArtifacts ? 'processing' : result.status,
+                        stage: isFinalizingArtifacts ? 'reporting' : result.stage,
+                        progress: isFinalizingArtifacts ? 99 : result.progress,
                         resultPayload: result as unknown as Prisma.InputJsonValue,
                         errorPayload: result.error
                             ? (result.error as unknown as Prisma.InputJsonValue)
@@ -231,7 +234,15 @@ export class AiJobsService {
                         throw new Error('Completed AI job did not return artifacts');
                     }
                     const paths = await this.storeArtifacts(stored.id, result.artifacts);
-                    await this.prisma.aiJob.update({ where: { id: stored.id }, data: paths });
+                    await this.prisma.aiJob.update({
+                        where: { id: stored.id },
+                        data: {
+                            ...paths,
+                            status: 'completed',
+                            stage: 'completed',
+                            progress: 100,
+                        },
+                    });
                     return { internalJobId: stored.id, response: result, paths };
                 }
                 await this.sleep();

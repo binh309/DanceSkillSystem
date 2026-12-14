@@ -48,8 +48,7 @@ describeIntegration('Mock AI integration', () => {
                 ownerId: teacher!.id,
                 content: 'Mock AI integration exercise',
                 media: ['http://127.0.0.1:3000/it4788/videos/integration-teacher.mp4/stream'],
-                leftVideo:
-                    'http://127.0.0.1:3000/it4788/videos/integration-teacher.mp4/stream',
+                leftVideo: 'http://127.0.0.1:3000/it4788/videos/integration-teacher.mp4/stream',
             },
         });
         teacherPostId = teacherPost.id;
@@ -65,8 +64,7 @@ describeIntegration('Mock AI integration', () => {
                 ownerId: student!.id,
                 content: 'Mock AI integration submission',
                 media: ['http://127.0.0.1:3000/it4788/videos/integration-student.mp4/stream'],
-                leftVideo:
-                    'http://127.0.0.1:3000/it4788/videos/integration-student.mp4/stream',
+                leftVideo: 'http://127.0.0.1:3000/it4788/videos/integration-student.mp4/stream',
                 courseId: teacher!.id,
                 exerciseId: teacherPost.id,
             },

@@ -54,11 +54,11 @@ export class PostsService implements IPostQuery, IPostCommand {
             throw new ApiException(ResponseCode.ACCOUNT_LOCKED, 'Account is locked');
         }
 
-        // Both left_video and right_video are required
-        if (!left_video || !right_video) {
+        // Monocular submissions are valid; reject only when both views are missing.
+        if (!left_video && !right_video) {
             throw new ApiException(
                 ResponseCode.MISSING_PARAMETER,
-                'Both left_video and right_video are required',
+                'At least one of left_video or right_video is required',
             );
         }
 
