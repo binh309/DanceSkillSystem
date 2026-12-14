@@ -30,7 +30,7 @@ Legend: `TODO`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
 | A1 | P0 | Antigravity/User | DONE | Run portable TCPFormer spike in Colab | Tesla T4 benchmark exported with VRAM, latency, checkpoint and validated artifacts |
 | A2 | P0 | Antigravity | DONE | Verify COCO-17 to H36M-17 conversion | Fixture produces plausible fixed-order 3D joints |
 | U1 | P0 | User | TODO | Prepare videos | One GV/HV pair plus one invalid/no-person case available |
-| C2 | P0 | Codex | TODO | Reused backend startup audit | Dependencies, migrations, media flow, tests and removable cloud deps documented |
+| C2 | P0 | Codex | DONE | Reused backend startup audit | Dependencies, migrations, media flow, tests and removable cloud deps documented |
 
 A1 passed. Keep the Pose2D/DTW fallback as an offline recovery mode, not the
 primary real pipeline.
@@ -41,7 +41,7 @@ primary real pipeline.
 
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
-| C3 | Codex | TODO | Import Mercari-server into `backend/` with source history/reference documented |
+| C3 | Codex | DONE | Import Mercari-server into `backend/` with source history/reference documented |
 | C4 | Codex | TODO | Create `frontend/` React/Vite skeleton |
 | A3 | Antigravity | DONE | Create FastAPI `ai-service/` skeleton with health/job/artifact routes |
 | A4 | Antigravity | DONE | Implement deterministic `AI_MODE=mock` lifecycle and fixtures |
