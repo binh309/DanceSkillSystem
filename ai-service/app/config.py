@@ -81,9 +81,13 @@ class Settings:
     download_timeout_sec: float = 60.0
     job_timeout_sec: float = 300.0
     default_target_fps: int = 15
+    ai_device: str = "auto"
     pose2d_model: str = "yolo11s-pose.pt"
+    pose3d_backend: str = "auto"
     tcpformer_repo_dir: str = ""
     tcpformer_checkpoint: str = ""
+    tcpformer_config: str = ""
+    tcpformer_clip_len: int = 81
     scoring: ScoringDefaults = field(default_factory=ScoringDefaults)
 
     @property
@@ -124,7 +128,11 @@ class Settings:
             download_timeout_sec=_env_float("DOWNLOAD_TIMEOUT_SEC", 60.0),
             job_timeout_sec=_env_float("JOB_TIMEOUT_SEC", 300.0),
             default_target_fps=_env_int("DEFAULT_TARGET_FPS", 15),
+            ai_device=os.getenv("AI_DEVICE", "auto").strip().lower() or "auto",
             pose2d_model=os.getenv("POSE2D_MODEL", "yolo11s-pose.pt").strip(),
+            pose3d_backend=os.getenv("POSE3D_BACKEND", "auto").strip().lower() or "auto",
             tcpformer_repo_dir=os.getenv("TCPFORMER_REPO_DIR", "").strip(),
             tcpformer_checkpoint=os.getenv("TCPFORMER_CHECKPOINT", "").strip(),
+            tcpformer_config=os.getenv("TCPFORMER_CONFIG", "").strip(),
+            tcpformer_clip_len=_env_int("TCPFORMER_CLIP_LEN", 81),
         )

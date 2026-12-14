@@ -27,8 +27,8 @@ Legend: `TODO`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
 
 | ID | Priority | Owner | Status | Task | Done when |
 | --- | --- | --- | --- | --- | --- |
-| A1 | P0 | Antigravity | TODO | TCPFormer feasibility on RTX 2060 | One real clip runs; VRAM, latency, checkpoint, input shape documented |
-| A2 | P0 | Antigravity | TODO | Verify COCO-17 to H36M-17 conversion | Fixture produces plausible fixed-order 3D joints |
+| A1 | P0 | Antigravity/User | TODO | Run portable TCPFormer spike in Colab | One real clip runs; actual GPU, VRAM, latency, checkpoint and input shape exported |
+| A2 | P0 | Antigravity | DONE | Verify COCO-17 to H36M-17 conversion | Fixture produces plausible fixed-order 3D joints |
 | U1 | P0 | User | TODO | Prepare videos | One GV/HV pair plus one invalid/no-person case available |
 | C2 | P0 | Codex | TODO | Reused backend startup audit | Dependencies, migrations, media flow, tests and removable cloud deps documented |
 
@@ -43,17 +43,15 @@ than the agreed spike window before continuing the vertical slice.
 | --- | --- | --- | --- |
 | C3 | Codex | TODO | Import Mercari-server into `backend/` with source history/reference documented |
 | C4 | Codex | TODO | Create `frontend/` React/Vite skeleton |
-| A3 | Antigravity | TODO | Create FastAPI `ai-service/` skeleton with health/job/artifact routes |
-| A4 | Antigravity | TODO | Implement deterministic `AI_MODE=mock` lifecycle and fixtures |
+| A3 | Antigravity | DONE | Create FastAPI `ai-service/` skeleton with health/job/artifact routes |
+| A4 | Antigravity | DONE | Implement deterministic `AI_MODE=mock` lifecycle and fixtures |
 | C5 | Codex | TODO | Add environment examples without secrets |
 | C6 | Codex | TODO | Add root development/run instructions |
 
 Milestone M1: health check and mock job complete from a command-line client.
 
-`A3` and `A4` depend only on frozen contract task `C1`, which is complete. They
-must begin immediately and do **not** wait for GPU spikes `A1`/`A2`. Antigravity
-may run `A1`/`A2` in parallel on the RTX machine while building mock mode on the
-development machine.
+`A3` and `A4` are complete and independently verified by the AI test suite.
+Real checkpoint acceptance (`A1`/`A7`) remains independent of mock integration.
 
 ### Days 3–4 — backend vertical slice
 
@@ -84,13 +82,13 @@ Milestone M3: complete browser demo against mock AI.
 
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
-| A5 | Antigravity | TODO | Video validation, download, sampling, person selection |
-| A6 | Antigravity | TODO | Pose2D adapter and canonical mapping |
-| A7 | Antigravity | TODO | TCPFormer adapter or documented fallback |
-| A8 | Antigravity | TODO | Normalization, DTW, explainable score, mistakes/timeline |
-| A9 | Antigravity | TODO | HTML/result/pose/ZIP renderers |
-| A10 | Antigravity | TODO | Queue concurrency=1 and interrupted-job recovery |
-| C18 | Codex | TODO | Configure Win10 WSL2 portproxy/firewall, integrate real worker across LAN, and validate output schema |
+| A5 | Antigravity | DONE | Video validation, download, sampling, person selection |
+| A6 | Antigravity | DONE | Pose2D adapter and canonical mapping |
+| A7 | Antigravity | REVIEW | TCPFormer adapter or documented fallback; run real checkpoint in Colab A1 |
+| A8 | Antigravity | DONE | Normalization, DTW, explainable score, mistakes/timeline |
+| A9 | Antigravity | DONE | HTML/result/pose/ZIP renderers |
+| A10 | Antigravity | DONE | Queue concurrency=1 and interrupted-job recovery |
+| C18 | Codex/User | TODO | Clone onto friend's GPU PC, reproduce fixtures, integrate local worker, and validate output schema |
 
 Milestone M4: one real GV/HV video pair produces a persisted report.
 
@@ -110,7 +108,7 @@ Milestone M5: controlled failures show useful messages and never corrupt posts.
 
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
-| C23 | Codex | TODO | One-command or documented final setup on GPU PC |
+| C23 | Codex | TODO | One-command or documented final setup on friend's GPU PC |
 | C24 | Codex | TODO | Full regression and fresh-database rehearsal |
 | U2 | User | TODO | Rehearse real demo and time every step |
 | U3 | User | TODO | Record fallback demo video and preserve known-good artifacts |
@@ -119,7 +117,18 @@ Milestone M5: controlled failures show useful messages and never corrupt posts.
 
 Milestone M6: two consecutive rehearsals complete without manual database edits.
 
-## 5. Backlog after P0
+## 5. Verified AI implementation evidence
+
+- On 2026-12-14, Codex independently ran all `ai-service` tests with a
+  workspace-local pytest temporary directory: **27 passed, 1 deprecation
+  warning**.
+- The seven-cell Colab notebook is a thin launcher/test harness.
+- Core and spike modules contain no Colab-specific `/content` paths and add no
+  tunnel integration.
+- `A1` and final `A7` acceptance remain open until the user runs the notebook
+  with real videos and a real TCPFormer checkpoint on a Colab GPU.
+
+## 6. Backlog after P0
 
 | ID | Priority | Owner | Task |
 | --- | --- | --- | --- |
@@ -130,7 +139,7 @@ Milestone M6: two consecutive rehearsals complete without manual database edits.
 | B5 | P2 | Codex | Chat and push notifications |
 | B6 | P2 | Codex | Full admin and advanced search |
 
-## 6. Definition of done
+## 7. Definition of done
 
 ### Contract freeze
 

@@ -8,9 +8,11 @@ This project targets the **IT4409** track described in the supplied 20261 assign
 - A local PC processes teacher and student videos, reconstructs pose, grades the
   student's movement, creates an automatic comment, and renders a report.
 - The team has one member and a two-week delivery window.
-- Development happens on a Windows 11 machine without a GPU. Real inference and
-  the final demonstration run on a Windows 10 machine with an RTX 2060 6 GB,
-  more than 64 GB RAM, and WSL2/Ubuntu.
+- Daily application development happens on a Windows 11 machine without a GPU.
+  Real-AI development and benchmarking use an interactive Google Colab GPU
+  runtime. The final demonstration runs the same portable AI service locally
+  on a friend's GPU computer; the original Windows 10 RTX 2060 remains an
+  optional fallback rather than a required environment.
 
 The first release is successful when this end-to-end path works reliably:
 
@@ -66,7 +68,8 @@ Application backend (NestJS)
     | Prisma                  | HTTP job API
     v                         v
 PostgreSQL + local media   AI service (FastAPI)
-storage                    mock on Win11 / real on Win10 WSL2 + RTX 2060
+storage                    mock on Win11 / real modules tested in Colab
+                           / final service on a local GPU computer
                               |
                               v
                     Pose2D -> Pose3D -> DTW/scoring -> HTML/ZIP
@@ -98,36 +101,40 @@ agreed integration fix.
 - `AI_MODE=mock` returns deterministic fixtures and sample artifacts.
 - No GPU or remote PC is required for ordinary UI/backend development.
 
-### 5.2 Real-AI integration across the LAN
+### 5.2 Real-AI development in Google Colab
 
-- Frontend/backend/database run on the Windows 11 development machine.
-- `AI_MODE=real` runs inside WSL2/Ubuntu on the Windows 10 GPU machine.
-- The backend calls the AI service using a configurable LAN URL.
-- Media and artifacts cross the boundary using HTTP URLs, never Windows paths.
-- Firewalls expose only the configured AI port to the private LAN.
+- Colab is an interactive development, benchmark, and fixture-generation
+  environment—not the deployed FastAPI worker.
+- The notebook is a thin launcher: clone the repository, install pinned
+  dependencies, download checkpoints, select CUDA, and call normal Python
+  modules from `ai-service/`.
+- FastAPI is exercised internally using `TestClient` or notebook-local calls.
+- No `ngrok`, `cloudflared`, public tunnel, Cloudinary coupling, or Colab-only
+  path may enter the application architecture.
+- Colab GPU type and availability are treated as variable. Spike output records
+  the actual device, VRAM, checkpoint, and per-stage latency.
 
-Windows 10 WSL2 uses NAT and does not support the Windows 11 mirrored-networking
-mode. The AI process inside WSL must bind `0.0.0.0`, and the Windows 10 host
-must forward the configured AI port to the current WSL VM address with
-`netsh interface portproxy` plus a restricted Windows Firewall inbound rule.
-The WSL address can change after restart, so setup/start scripts must refresh
-the forwarding rule. Conceptual administrator commands are:
+### 5.3 Final local GPU deployment
 
-```powershell
-netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=<AI_PORT> connectaddress=<WSL_IP> connectport=<AI_PORT>
-New-NetFirewallRule -DisplayName "DanceSkill AI" -Direction Inbound -Protocol TCP -LocalPort <AI_PORT> -Action Allow -Profile Private
-```
+- Clone the same repository onto the friend's GPU computer.
+- Install the pinned real-mode dependencies and checkpoints.
+- Run `AI_MODE=real` through FastAPI locally or over a private LAN.
+- The backend calls the worker through a configurable URL; media and artifacts
+  cross machine boundaries via HTTP, never machine-local paths.
+- Prefer Linux or WSL2 for compatibility with research repositories.
+- Re-run the same fixture suite and A1 benchmark before accepting the machine.
 
-The Windows 11 NestJS media server must also bind `0.0.0.0` and allow its media
-port on the private firewall profile, because the WSL worker needs to download
-input/reference URLs from it. Neither service should be exposed on a public
-network profile.
+Run the entire stack on the GPU computer where practical during defense. Keep
+mock mode and precomputed real fixtures as offline fallbacks, but demonstrate
+real local inference first.
 
-### 5.3 Final demonstration
+### 5.4 Conditional Windows 10 WSL2 networking fallback
 
-Run the entire stack on the GPU PC where practical. This removes dependency on
-the second machine and LAN during defense. Keep a deterministic mock-mode demo
-and precomputed result as a fallback, but demonstrate real inference first.
+If the original Windows 10 RTX machine is used, WSL2 uses NAT rather than
+Windows 11 mirrored networking. The worker must bind `0.0.0.0`; the Windows host
+needs a refreshed `netsh interface portproxy` rule and a Private-profile
+firewall rule. This is a fallback deployment procedure, not a dependency of
+Colab development or the final friend's-GPU plan.
 
 ## 6. Core flows
 
@@ -206,14 +213,18 @@ Download/validate video
 ```
 
 The provisional real-mode baseline is YOLO-pose plus TCPFormer. It remains
-behind adapters because compatibility, checkpoint input conventions, accuracy,
-and actual RTX 2060 memory usage must be verified with a short technical spike.
-GPU job concurrency is fixed at one.
+behind adapters because checkpoint compatibility, input conventions, accuracy,
+and actual GPU usage must be verified by the Colab A1 spike and then repeated
+on the final local GPU. GPU job concurrency is fixed at one.
 
 ## 9. Operational requirements
 
 - All service addresses, public URLs, storage roots, API keys, and modes come
   from environment variables.
+- Core AI modules contain no Colab-only paths or notebook dependencies and use
+  automatic `cuda`/`cpu` device selection.
+- Python, PyTorch, model dependencies, and checkpoint/config identifiers are
+  pinned or recorded so Colab results can be reproduced on the local GPU.
 - The backend validates data before checking network availability.
 - The frontend shows progress for long operations and distinguishes validation,
   connectivity, processing, and model errors.

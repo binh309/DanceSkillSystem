@@ -83,11 +83,12 @@ joint review before becoming accepted.
 - Verified facts: the official TCPFormer implementation is MIT-licensed and
   documents Python 3.10, PyTorch 2.2.1, and CUDA 12.1. It evaluates pretrained
   81/243-frame checkpoints on Human3.6M/MPI-INF-3DHP-style inputs.
-- Not yet verified: actual RTX 2060 VRAM, YOLO-to-checkpoint joint mapping,
-  in-the-wild quality, and end-to-end latency. No fixed VRAM claim is accepted
-  until measured.
-- Acceptance gate: one supplied exercise video completes without OOM and emits
-  valid H36M-17 frames on the RTX 2060.
+- Not yet verified: actual Colab runtime VRAM, selected checkpoint compatibility,
+  in-the-wild quality, and end-to-end latency. No fixed GPU/VRAM claim is
+  accepted until measured by A1.
+- Acceptance gate: one supplied exercise video completes in Colab without OOM,
+  emits valid H36M-17 frames, and the same fixture is later reproduced on the
+  final local GPU machine.
 - Fallback: retain Pose2D + angle/DTW grading and a precomputed Pose3D fixture
   while fixing the lifter. WHAM/GVHMR is not the first two-week dependency.
 
@@ -95,8 +96,8 @@ joint review before becoming accepted.
 
 - Status: Accepted
 - Decision: Real-mode worker runs exactly one GPU job at a time.
-- Reason: The RTX 2060 has 6 GB VRAM. Sequential processing minimizes OOM risk
-  and is sufficient for a classroom demo.
+- Reason: Sequential processing minimizes OOM risk across variable Colab and
+  local GPU hardware and is sufficient for a classroom demo.
 
 ## D-011 — Provide deterministic mock and real modes
 
@@ -106,23 +107,25 @@ joint review before becoming accepted.
 - Consequence: Backend/frontend development never waits for the GPU PC. Mock
   behavior mirrors the real job states and error shapes.
 
-## D-012 — Use WSL2/Ubuntu for real AI
+## D-012 — Use Colab for development and a local GPU for deployment
 
 - Status: Accepted
-- Decision: Run the real AI service on the Windows 10 RTX machine through
-  WSL2/Ubuntu, subject to confirming the Windows build supports current WSL2
-  CUDA passthrough.
-- Reason: Research repositories target Linux/CUDA and are less predictable on
-  native Windows.
+- Decision: Develop, benchmark, and export real-AI fixtures interactively in
+  Google Colab. Deploy the identical reusable Python/FastAPI project on a
+  friend's local GPU computer for integration and defense.
+- Constraints: Colab is not exposed as a public web service; no tunnel,
+  Colab-only core path, `/v1/uploads`, or Cloudinary dependency is introduced.
+- Reason: Colab removes early driver risk while final local deployment preserves
+  the IT4409 localhost requirement and avoids runtime/Internet dependence.
 
 ## D-013 — Canonical pose is versioned H36M-17
 
-- Status: Provisional; joint review required
+- Status: Accepted at schema/mapper level; checkpoint verification pending A1
 - Decision: Exchange root-relative normalized `h36m_17` pose JSON. Every frame
   has a fixed ordered set of 17 named joints plus confidence.
 - Reason: TCPFormer checkpoints are based on Human3.6M-style 3D estimation.
-- Gate: Antigravity must verify exact preprocessing, axes, mapping, and
-  normalization against the selected checkpoint before contract freeze.
+- Evidence: A2 mapper fixtures and contract tests pass. Exact checkpoint
+  preprocessing and output plausibility remain part of A1/A7 validation.
 
 ## D-014 — Store structured grading details in existing text column
 
@@ -135,7 +138,7 @@ joint review before becoming accepted.
 
 ## D-015 — Scoring is explainable and configuration-driven
 
-- Status: Provisional; joint review required
+- Status: Accepted implementation; empirical tuning pending
 - Decision: Align temporal sequences with DTW, compare normalized joint angles
   and/or joint vectors, then compute a 0–100 weighted score. Report thresholds
   and weights live in configuration and appear in `result.json`.
@@ -172,19 +175,31 @@ joint review before becoming accepted.
 - Consequence: The effective scoring configuration is stored in `result.json`.
   Any semantic change increments its version.
 
-## D-020 — Windows 10 WSL2 uses explicit NAT forwarding
+## D-020 — Windows 10 WSL2 NAT forwarding is conditional
 
-- Status: Accepted
-- Decision: Real AI binds `0.0.0.0` inside WSL2. The Windows 10 host maintains
+- Status: Conditional fallback
+- Decision: If the original Windows 10 machine is used, real AI binds `0.0.0.0`
+  inside WSL2. The Windows 10 host maintains
   a `netsh interface portproxy` rule to the current WSL IP and a Private-profile
   firewall rule. The Windows 11 media backend also binds `0.0.0.0` for worker
   downloads over the LAN.
 - Reason: WSL mirrored networking requires Windows 11 22H2 or newer; Windows 10
   uses NAT. WSL IP changes must be handled by setup/start scripts.
 
+## D-021 — AI core is runtime-portable
+
+- Status: Accepted
+- Decision: Pose2D, Pose3D, scoring, video I/O, and reporting live in ordinary
+  Python modules independent of notebooks and FastAPI. The Colab notebook is a
+  thin launcher. Device selection supports `auto`, `cuda`, and `cpu`; dependency
+  and checkpoint versions are pinned or recorded.
+- Reason: The same tested implementation must move from Colab to an unknown
+  local GPU machine without application or API changes.
+
 ## Open decisions before production code
 
 - Whether the crossed-out 10-second minimum is still required by the lecturer.
 - Exact teacher/reference edit behavior after student submissions exist.
-- TCPFormer checkpoint and canonical preprocessing.
+- Colab A1 result, TCPFormer checkpoint, and canonical preprocessing.
+- Final friend's-GPU operating system, GPU model/VRAM, and local setup result.
 - Empirical validation/tuning of the accepted initial score thresholds.

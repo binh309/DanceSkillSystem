@@ -1,157 +1,285 @@
 """
-Spike A1 Feasibility Runner — YOLO-pose + TCPFormer on RTX 2060 6 GB (WSL2/Ubuntu).
+Spike A1 Feasibility & Benchmark Runner — Portable (Colab GPU / Local GPU / CPU).
 
-Usage (on the Windows 10 WSL2/Ubuntu GPU machine):
-    python spikes/spike_tcpformer.py --video /path/to/sample.mp4 --fps 15 \
-        --yolo-model yolo11s-pose.pt \
-        --tcpformer-repo /path/to/TCPFormer \
-        --tcpformer-ckpt /path/to/tcpformer_81.bin
+Calls the reusable production modules in app/adapters/* (no Colab-specific paths),
+records actual GPU type, peak VRAM (MB), per-stage latency, and compatibility,
+and exports contract-compliant pose3d.json, result.json, report.html, and report.zip.
 
-Outputs measured latency, peak CUDA VRAM (MB), and validates emitted H36M-17 JSON
-against the frozen API_CONTRACT.md v0.1 schema.
+Usage (from ai-service/):
+    python spikes/spike_tcpformer.py --video sample_teacher.mp4 --student sample_student.mp4 \
+        --fps 15 --yolo-model yolo11s-pose.pt --pose3d-backend tcpformer \
+        --tcpformer-repo ../TCPFormer --tcpformer-ckpt ../checkpoints/tcpformer_81.bin \
+        --out-dir spikes/a1_export
 """
 from __future__ import annotations
 
 import argparse
 import json
+import platform
 import sys
 import time
 from pathlib import Path
-
-import numpy as np
+from typing import Any, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.adapters.canonical_pose import arrays_to_pose3d_artifact, coco17_to_h36m17
-from app.models.schemas import ModelInfo, PoseType, SourceView
+from app.adapters.canonical_pose import arrays_to_pose3d_artifact
+from app.adapters.pose2d import YoloPose2DAdapter
+from app.adapters.pose3d import Fallback2DPose3DAdapter, Pose3DAdapter, TCPFormerPose3DAdapter
+from app.adapters.report_renderer import write_job_artifacts
+from app.adapters.scoring import grade_poses
+from app.adapters.video_io import sample_video_frames
+from app.config import ScoringDefaults
+from app.core.device import get_peak_vram_mb, reset_peak_vram, select_device
+from app.models.schemas import (
+    ArtifactsInfo,
+    JobResponse,
+    JobStage,
+    JobStatus,
+    JobType,
+    ModelInfo,
+    Pose3DArtifact,
+    SourceView,
+    utc_now_iso,
+)
 
 
-def sample_video_frames(video_path: Path, target_fps: float) -> tuple[list[np.ndarray], float, tuple[int, int]]:
-    import cv2  # type: ignore
+def _extract_clip(
+    *,
+    video_path: Path,
+    target_fps: int,
+    pose2d: YoloPose2DAdapter,
+    pose3d: Pose3DAdapter,
+    source_view: SourceView,
+) -> tuple[Pose3DArtifact, dict[str, Any]]:
+    t0 = time.perf_counter()
+    sampled = sample_video_frames(
+        video_path,
+        target_fps=target_fps,
+        min_duration_sec=1.0,  # Allow short spike test clips
+        max_duration_sec=120.0,
+    )
+    t_sample = time.perf_counter() - t0
 
-    cap = cv2.VideoCapture(str(video_path))
-    if not cap.isOpened():
-        raise RuntimeError(f"Could not open video: {video_path}")
+    t1 = time.perf_counter()
+    p2d = pose2d.extract(sampled.frames, sampled.width, sampled.height)
+    t_pose2d = time.perf_counter() - t1
 
-    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    step = max(1.0, src_fps / target_fps)
+    t2 = time.perf_counter()
+    p3d = pose3d.lift(p2d.h36m_2d, p2d.h36m_conf, sampled.width, sampled.height)
+    t_pose3d = time.perf_counter() - t2
 
-    frames: list[np.ndarray] = []
-    idx = 0
-    next_pick = 0.0
-    while True:
-        ok, frame = cap.read()
-        if not ok:
-            break
-        if idx >= int(round(next_pick)):
-            frames.append(frame)
-            next_pick += step
-        idx += 1
-    cap.release()
-    effective_fps = min(src_fps, target_fps)
-    return frames, float(effective_fps), (width, height)
-
-
-def run_yolo_pose(frames: list[np.ndarray], model_name: str, device: str) -> tuple[np.ndarray, np.ndarray]:
-    from ultralytics import YOLO  # type: ignore
-
-    model = YOLO(model_name)
-    num_frames = len(frames)
-    coco_xy = np.full((num_frames, 17, 2), np.nan, dtype=np.float64)
-    coco_conf = np.zeros((num_frames, 17), dtype=np.float64)
-
-    for i, frame in enumerate(frames):
-        results = model.predict(frame, device=device, verbose=False)
-        if not results or results[0].keypoints is None or len(results[0].keypoints) == 0:
-            continue
-        kpts = results[0].keypoints
-        xy_all = kpts.xy.cpu().numpy()       # (N, 17, 2)
-        conf_all = kpts.conf.cpu().numpy()   # (N, 17)
-        if xy_all.shape[0] == 0:
-            continue
-        # Select highest average-confidence person track for single-person spike.
-        best_idx = int(np.argmax(np.mean(conf_all, axis=1)))
-        coco_xy[i] = xy_all[best_idx]
-        coco_conf[i] = conf_all[best_idx]
-
-    return coco_xy, coco_conf
-
-
-def normalize_2d_screen(h36m_2d: np.ndarray, width: int, height: int) -> np.ndarray:
-    """Standard screen-space normalization [-1, 1] used by Human3.6M 2D->3D lifters."""
-    out = np.zeros_like(h36m_2d, dtype=np.float32)
-    out[..., 0] = (h36m_2d[..., 0] / width) * 2.0 - 1.0
-    out[..., 1] = (h36m_2d[..., 1] / width) * 2.0 - (height / width)
-    return out
+    artifact = arrays_to_pose3d_artifact(
+        coords_3d=p3d.coords_3d,
+        confidences=p2d.h36m_conf,
+        fps=sampled.effective_fps,
+        pose_type=p3d.pose_type,
+        source_view=source_view,
+        model_info=ModelInfo(pose2d=p2d.model_id, pose3d=p3d.model_id),
+        facing_canonicalized=False,
+    )
+    metrics = {
+        "video": video_path.name,
+        "resolution": f"{sampled.width}x{sampled.height}",
+        "durationSec": round(sampled.duration_sec, 2),
+        "framesSampled": len(sampled.frames),
+        "effectiveFps": round(sampled.effective_fps, 2),
+        "validPersonFrameRatio": round(p2d.valid_frame_ratio, 4),
+        "poseType": artifact.poseType.value,
+        "sampleSec": round(t_sample, 3),
+        "pose2dSec": round(t_pose2d, 3),
+        "pose3dSec": round(t_pose3d, 3),
+    }
+    return artifact, metrics
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Spike A1: YOLO-pose + TCPFormer VRAM/latency benchmark")
-    parser.add_argument("--video", required=True, type=Path)
-    parser.add_argument("--fps", default=15.0, type=float)
-    parser.add_argument("--yolo-model", default="yolo11s-pose.pt")
+    parser = argparse.ArgumentParser(
+        description="Spike A1: Portable YOLO-pose + TCPFormer benchmark & fixture exporter"
+    )
+    parser.add_argument("--video", required=True, type=Path, help="Teacher/reference video path")
+    parser.add_argument("--student", default=None, type=Path, help="Optional student video path for grading")
+    parser.add_argument("--fps", default=15, type=int, help="Target FPS (10..30)")
+    parser.add_argument("--device", default="auto", type=str, help="auto | cuda | cpu")
+    parser.add_argument("--yolo-model", default="yolo11s-pose.pt", type=str)
+    parser.add_argument(
+        "--pose3d-backend",
+        default="auto",
+        choices=("auto", "tcpformer", "fallback_2d"),
+    )
     parser.add_argument("--tcpformer-repo", default="", type=str)
     parser.add_argument("--tcpformer-ckpt", default="", type=str)
-    parser.add_argument("--out", default="spikes/a1_output_pose3d.json", type=Path)
+    parser.add_argument("--tcpformer-cfg", default="", type=str)
+    parser.add_argument("--clip-len", default=81, type=int)
+    parser.add_argument("--out-dir", default=Path("spikes/a1_export"), type=Path)
     args = parser.parse_args()
 
-    import torch  # type: ignore
+    dev = select_device(args.device)
+    reset_peak_vram()
 
-    has_cuda = torch.cuda.is_available()
-    device = "cuda:0" if has_cuda else "cpu"
-    print(f"Device: {device} | CUDA available: {has_cuda}")
-    if has_cuda:
-        print(f"GPU: {torch.cuda.get_device_name(0)}")
-        torch.cuda.reset_peak_memory_stats()
+    torch_ver = "not-installed"
+    cuda_ver = "none"
+    try:
+        import torch  # type: ignore
 
-    t0 = time.perf_counter()
-    frames, eff_fps, (w, h) = sample_video_frames(args.video, args.fps)
-    t_sample = time.perf_counter() - t0
-    print(f"Sampled {len(frames)} frames ({w}x{h}) @ {eff_fps:.1f} fps in {t_sample:.2f}s")
+        torch_ver = str(torch.__version__)
+        cuda_ver = str(torch.version.cuda or "none")
+    except Exception:
+        pass
 
-    t1 = time.perf_counter()
-    coco_xy, coco_conf = run_yolo_pose(frames, args.yolo_model, device)
-    t_pose2d = time.perf_counter() - t1
-    h36m_2d, h36m_conf = coco17_to_h36m17(coco_xy, coco_conf)
-    norm_2d = normalize_2d_screen(h36m_2d, w, h)
-    print(f"Pose2D ({args.yolo_model}) + H36M-17 mapping finished in {t_pose2d:.2f}s")
+    pose2d = YoloPose2DAdapter(model_name=args.yolo_model, requested_device=args.device)
 
-    pose_type = PoseType.FALLBACK_2D
-    pose3d_name = "none-2d-fallback"
-    coords_3d = np.zeros((len(frames), 17, 3), dtype=np.float64)
-    coords_3d[:, :, 0] = norm_2d[:, :, 0]
-    coords_3d[:, :, 1] = -norm_2d[:, :, 1]
+    use_tcpformer = args.pose3d_backend == "tcpformer" or (
+        args.pose3d_backend == "auto" and bool(args.tcpformer_repo and args.tcpformer_ckpt)
+    )
+    if use_tcpformer:
+        pose3d: Pose3DAdapter = TCPFormerPose3DAdapter(
+            repo_dir=args.tcpformer_repo,
+            checkpoint_path=args.tcpformer_ckpt,
+            config_path=args.tcpformer_cfg,
+            clip_len=args.clip_len,
+            requested_device=args.device,
+        )
+        backend_label = "tcpformer"
+    else:
+        pose3d = Fallback2DPose3DAdapter()
+        backend_label = "fallback_2d"
 
-    if args.tcpformer_repo and args.tcpformer_ckpt:
-        # Hook point to load the verified TCPFormer model class from the cloned repo.
-        repo_path = Path(args.tcpformer_repo).resolve()
-        ckpt_path = Path(args.tcpformer_ckpt).resolve()
-        if not repo_path.is_dir() or not ckpt_path.is_file():
-            raise FileNotFoundError("Check --tcpformer-repo and --tcpformer-ckpt paths.")
-        print(f"TCPFormer repo={repo_path}, ckpt={ckpt_path}")
-        print("NOTE: Wire exact TCPFormer model constructor once checkpoint architecture config is confirmed in WSL2.")
+    t_total_start = time.perf_counter()
+    out_dir: Path = args.out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    artifact = arrays_to_pose3d_artifact(
-        coords_3d=coords_3d,
-        confidences=h36m_conf,
-        fps=eff_fps,
-        pose_type=pose_type,
+    ref_pose, ref_metrics = _extract_clip(
+        video_path=args.video.resolve(),
+        target_fps=args.fps,
+        pose2d=pose2d,
+        pose3d=pose3d,
         source_view=SourceView.LEFT,
-        model_info=ModelInfo(pose2d=args.yolo_model, pose3d=pose3d_name),
     )
 
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(artifact.model_dump(mode="json"), indent=2), encoding="utf-8")
+    scoring_defaults = ScoringDefaults()
+    scoring_cfg = scoring_defaults.to_dict(args.fps)
+    now_iso = utc_now_iso()
 
-    peak_vram_mb = (
-        torch.cuda.max_memory_allocated() / (1024 * 1024) if has_cuda else 0.0
+    # Export reference artifacts
+    ref_dir = out_dir / "reference"
+    ref_job = JobResponse(
+        jobId="spike_a1_ref",
+        jobType=JobType.REFERENCE,
+        status=JobStatus.COMPLETED,
+        stage=JobStage.COMPLETED,
+        progress=100,
+        score=None,
+        summaryComment=None,
+        mistakes=[],
+        timeline=[],
+        artifacts=ArtifactsInfo(
+            pose3dUrl="/v1/artifacts/spike_a1_ref/pose3d.json",
+            reportHtmlUrl="/v1/artifacts/spike_a1_ref/report.html",
+            reportZipUrl="/v1/artifacts/spike_a1_ref/report.zip",
+        ),
+        error=None,
+        createdAt=now_iso,
+        startedAt=now_iso,
+        completedAt=utc_now_iso(),
     )
-    print(f"Peak CUDA VRAM: {peak_vram_mb:.1f} MB")
-    print(f"Validated Pose3D JSON written to: {args.out}")
+    write_job_artifacts(
+        artifact_dir=ref_dir,
+        job=ref_job,
+        metadata={"exerciseTitle": f"Spike A1 Reference ({args.video.name})"},
+        pose3d=ref_pose,
+        scoring_config=scoring_cfg,
+        generate_report=True,
+    )
+
+    student_metrics: Optional[dict[str, Any]] = None
+    grading_summary: Optional[dict[str, Any]] = None
+
+    if args.student is not None:
+        stu_pose, student_metrics = _extract_clip(
+            video_path=args.student.resolve(),
+            target_fps=args.fps,
+            pose2d=pose2d,
+            pose3d=pose3d,
+            source_view=SourceView.LEFT,
+        )
+        t_score0 = time.perf_counter()
+        graded = grade_poses(
+            student_pose=stu_pose,
+            reference_pose=ref_pose,
+            scoring=scoring_defaults,
+        )
+        t_score = time.perf_counter() - t_score0
+
+        grade_dir = out_dir / "grading"
+        grade_job = JobResponse(
+            jobId="spike_a1_grade",
+            jobType=JobType.GRADING,
+            status=JobStatus.COMPLETED,
+            stage=JobStage.COMPLETED,
+            progress=100,
+            score=graded.score,
+            summaryComment=graded.summary_comment,
+            mistakes=graded.mistakes,
+            timeline=graded.timeline,
+            artifacts=ArtifactsInfo(
+                pose3dUrl="/v1/artifacts/spike_a1_grade/pose3d.json",
+                reportHtmlUrl="/v1/artifacts/spike_a1_grade/report.html",
+                reportZipUrl="/v1/artifacts/spike_a1_grade/report.zip",
+            ),
+            error=None,
+            createdAt=now_iso,
+            startedAt=now_iso,
+            completedAt=utc_now_iso(),
+        )
+        write_job_artifacts(
+            artifact_dir=grade_dir,
+            job=grade_job,
+            metadata={"exerciseTitle": f"Spike A1 Grading ({args.student.name})"},
+            pose3d=stu_pose,
+            scoring_config=scoring_cfg,
+            generate_report=True,
+        )
+        grading_summary = {
+            "score": graded.score,
+            "summaryComment": graded.summary_comment,
+            "mistakeCount": len(graded.mistakes),
+            "timelineCount": len(graded.timeline),
+            "scoringSec": round(t_score, 3),
+        }
+
+    benchmark = {
+        "recordedAt": utc_now_iso(),
+        "environment": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "torch": torch_ver,
+            "cuda": cuda_ver,
+            "device": dev.device,
+            "cudaAvailable": dev.cuda_available,
+            "gpuName": dev.gpu_name,
+            "totalVramMb": dev.total_vram_mb,
+            "peakVramMb": get_peak_vram_mb(),
+        },
+        "models": {
+            "pose2d": pose2d.model_id,
+            "pose3dBackend": backend_label,
+            "pose3d": pose3d.model_id,
+            "clipLen": args.clip_len,
+            "targetFps": args.fps,
+        },
+        "reference": ref_metrics,
+        "student": student_metrics,
+        "grading": grading_summary,
+        "totalSec": round(time.perf_counter() - t_total_start, 3),
+    }
+
+    bench_path = out_dir / "a1_benchmark.json"
+    bench_path.write_text(json.dumps(benchmark, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(benchmark, indent=2, ensure_ascii=False))
+    print(f"\nExported Spike A1 artifacts and benchmark to: {out_dir}")
 
 
 if __name__ == "__main__":
