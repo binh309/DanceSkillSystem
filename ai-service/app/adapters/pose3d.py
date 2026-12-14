@@ -199,17 +199,21 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
             return yaml.safe_load(fp) or {}
 
     def _instantiate_tcpformer_model(self, cfg: dict[str, Any]):
+        import inspect
+        import torch.nn as nn  # type: ignore
+
         assert self._repo_dir is not None
         repo_str = str(self._repo_dir)
         if repo_str not in sys.path:
             sys.path.insert(0, repo_str)
 
-        # Official TCPFormer repo exposes model/TCPFormer.py -> class Model (or TCPFormer).
+        # Official AsukaCamellia/TCPFormer repo exposes model/Model.py -> MemoryInducedTransformer.
         candidates = [
+            ("model.Model", "MemoryInducedTransformer"),
+            ("model.TCPFormer", "MemoryInducedTransformer"),
             ("model.TCPFormer", "Model"),
             ("model.TCPFormer", "TCPFormer"),
             ("lib.model.TCPFormer", "Model"),
-            ("lib.model.TCPFormer", "TCPFormer"),
         ]
         model_cls = None
         last_err: Optional[Exception] = None
@@ -228,13 +232,21 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
                 code=ErrorCode.POSE3D_FAILED,
                 message=(
                     f"Could not import TCPFormer model class from '{self._repo_dir}': "
-                    f"{type(last_err).__name__ if last_err else 'NotFound'}"
+                    f"{type(last_err).__name__}: {last_err}" if last_err else "NotFound"
                 ),
                 stage=JobStage.POSE3D.value,
                 retryable=False,
             )
 
-        # Build kwargs from YAML config (if supplied) or standard 81/243-frame defaults.
+        act_raw = cfg.get("act_layer", "gelu")
+        act_map = {
+            "gelu": nn.GELU,
+            "relu": nn.ReLU,
+            "silu": nn.SiLU,
+        }
+        act_layer = act_map.get(str(act_raw).lower(), nn.GELU) if isinstance(act_raw, str) else act_raw
+
+        # Build kwargs from YAML config (TCPFormer_h36m_81.yaml) with matching defaults.
         dim_in = int(cfg.get("dim_in", 3))
         kwargs = {
             "n_layers": int(cfg.get("n_layers", 16)),
@@ -243,15 +255,30 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
             "dim_rep": int(cfg.get("dim_rep", 512)),
             "dim_out": int(cfg.get("dim_out", 3)),
             "mlp_ratio": float(cfg.get("mlp_ratio", 4)),
+            "act_layer": act_layer,
+            "attn_drop": float(cfg.get("attn_drop", 0.0)),
+            "drop": float(cfg.get("drop", 0.0)),
+            "drop_path": float(cfg.get("drop_path", 0.0)),
+            "use_layer_scale": bool(cfg.get("use_layer_scale", True)),
+            "layer_scale_init_value": float(cfg.get("layer_scale_init_value", 1e-5)),
+            "use_adaptive_fusion": bool(cfg.get("use_adaptive_fusion", True)),
             "num_heads": int(cfg.get("num_heads", 8)),
+            "qkv_bias": bool(cfg.get("qkv_bias", False)),
+            "qkv_scale": cfg.get("qkv_scale", None),
+            "hierarchical": bool(cfg.get("hierarchical", False)),
+            "use_temporal_similarity": bool(cfg.get("use_temporal_similarity", True)),
+            "neighbour_num": int(cfg.get("neighbour_num", 2)),
+            "temporal_connection_len": int(cfg.get("temporal_connection_len", 1)),
+            "use_tcn": bool(cfg.get("use_tcn", False)),
+            "graph_only": bool(cfg.get("graph_only", False)),
             "n_frames": int(cfg.get("n_frames", self._clip_len)),
             "num_joints": int(cfg.get("num_joints", 17)),
         }
-        import inspect
 
         sig = inspect.signature(model_cls.__init__)
         valid_kwargs = {k: v for k, v in kwargs.items() if k in sig.parameters}
         self._in_channels = dim_in
+        self._clip_len = int(kwargs["n_frames"])
         return model_cls(**valid_kwargs)
 
     def _load_model(self):
@@ -277,7 +304,15 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
         model = self._instantiate_tcpformer_model(cfg)
 
         try:
-            ckpt = torch.load(str(self._checkpoint_path), map_location="cpu")
+            try:
+                ckpt = torch.load(
+                    str(self._checkpoint_path),
+                    map_location="cpu",
+                    weights_only=False,
+                )
+            except TypeError:
+                ckpt = torch.load(str(self._checkpoint_path), map_location="cpu")
+
             if isinstance(ckpt, dict):
                 if "model" in ckpt:
                     state = ckpt["model"]
@@ -302,6 +337,10 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
 
             model.load_state_dict(state, strict=False)
             model.to(self._device_str)
+            # Upstream TCPFormer stores layer_scale in a plain list moved to 'cuda'; align device.
+            for module in model.modules():
+                if hasattr(module, "layer_scale") and isinstance(module.layer_scale, list):
+                    module.layer_scale = [p.to(self._device_str) for p in module.layer_scale]
             model.eval()
             self._model = model
             return self._model
@@ -311,7 +350,7 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
             raise ServiceError(
                 status_code=500,
                 code=ErrorCode.POSE3D_FAILED,
-                message=f"Failed to load TCPFormer checkpoint: {type(exc).__name__}",
+                message=f"Failed to load TCPFormer checkpoint: {type(exc).__name__}: {exc}",
                 stage=JobStage.POSE3D.value,
                 retryable=False,
             ) from exc
@@ -319,10 +358,15 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
     def _predict_window(self, model, win: np.ndarray) -> np.ndarray:
         import torch  # type: ignore
 
-        tensor = torch.from_numpy(win[None, ...].astype(np.float32)).to(self._device_str)
-        with torch.no_grad():
-            pred = model(tensor)
-        out = pred[0].detach().cpu().numpy().astype(np.float64)
+        def _forward_np(arr: np.ndarray) -> np.ndarray:
+            tensor = torch.from_numpy(arr[None, ...].astype(np.float32)).to(self._device_str)
+            with torch.no_grad():
+                pred = model(tensor)
+            if isinstance(pred, (tuple, list)):
+                pred = pred[0]
+            return pred[0].detach().cpu().numpy().astype(np.float64)
+
+        out = _forward_np(win)
 
         if self._use_flip_tta:
             flipped = win.copy()
@@ -330,9 +374,7 @@ class TCPFormerPose3DAdapter(Pose3DAdapter):
             flipped[:, H36M_LEFT_JOINTS + H36M_RIGHT_JOINTS] = flipped[
                 :, H36M_RIGHT_JOINTS + H36M_LEFT_JOINTS
             ]
-            f_tensor = torch.from_numpy(flipped[None, ...].astype(np.float32)).to(self._device_str)
-            with torch.no_grad():
-                f_pred = model(f_tensor)[0].detach().cpu().numpy().astype(np.float64)
+            f_pred = _forward_np(flipped)
             f_pred[..., 0] *= -1.0
             f_pred[:, H36M_LEFT_JOINTS + H36M_RIGHT_JOINTS] = f_pred[
                 :, H36M_RIGHT_JOINTS + H36M_LEFT_JOINTS
