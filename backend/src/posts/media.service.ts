@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import 'multer';
 import * as path from 'path';
 import * as fs from 'fs';
+import { randomUUID } from 'crypto';
 import { v2 as cloudinary } from 'cloudinary';
 import * as ffmpeg from 'fluent-ffmpeg';
 import ffmpegPath from 'ffmpeg-static';
@@ -25,17 +26,29 @@ export class MediaService {
     private readonly serverUrl: string;
     private readonly it4788Prefix = 'it4788';
     private readonly useCloudinary: boolean;
+    private readonly storageMode: 'local' | 'remote' | 'cloudinary';
+    private readonly storageDir: string;
 
     constructor(private configService: ConfigService) {
         this.baseUrl = this.configService.get<string>('MEDIA_BASE_URL') || 'http://localhost:8000';
         this.apiKey = this.configService.get<string>('MEDIA_API_KEY') || 'default_key';
         this.subject = this.configService.get<string>('MEDIA_API_SUBJECT') || 'default_subject';
         this.serverUrl = this.configService.get<string>('SERVER_URL') || 'http://localhost:3000';
+        const configuredStorageMode =
+            this.configService.get<string>('MEDIA_STORAGE_MODE')?.toLowerCase() || 'local';
+        this.storageMode = ['local', 'remote', 'cloudinary'].includes(configuredStorageMode)
+            ? (configuredStorageMode as 'local' | 'remote' | 'cloudinary')
+            : 'local';
+        const configuredStorageDir =
+            this.configService.get<string>('MEDIA_STORAGE_DIR') || './storage/media';
+        this.storageDir = path.resolve(process.cwd(), configuredStorageDir);
 
         const cloudName = this.configService.get<string>('CLOUDINARY_CLOUD_NAME');
         const cApiKey = this.configService.get<string>('CLOUDINARY_API_KEY');
         const cApiSecret = this.configService.get<string>('CLOUDINARY_API_SECRET');
-        this.useCloudinary = this.configService.get<string>('USE_CLOUDINARY') === 'true';
+        this.useCloudinary =
+            this.storageMode === 'cloudinary' ||
+            this.configService.get<string>('USE_CLOUDINARY') === 'true';
 
         if (this.useCloudinary && (!cloudName || !cApiKey || !cApiSecret)) {
             throw new Error(
@@ -50,6 +63,101 @@ export class MediaService {
                 api_secret: cApiSecret,
             });
         }
+
+        if (this.storageMode === 'local') {
+            fs.mkdirSync(this.storageDir, { recursive: true });
+        }
+    }
+
+    private getFileExtension(file: Express.Multer.File): string {
+        const extensionByMime: Record<string, string> = {
+            'video/mp4': '.mp4',
+            'video/quicktime': '.mov',
+            'video/webm': '.webm',
+            'image/jpeg': '.jpg',
+            'image/png': '.png',
+            'image/webp': '.webp',
+        };
+        const originalExtension = path.extname(file.originalname || '').toLowerCase();
+        const allowedExtensions = new Set([
+            '.mp4',
+            '.mov',
+            '.webm',
+            '.jpg',
+            '.jpeg',
+            '.png',
+            '.webp',
+        ]);
+
+        return (
+            extensionByMime[file.mimetype] ||
+            (allowedExtensions.has(originalExtension) ? originalExtension : '.bin')
+        );
+    }
+
+    private async uploadToLocalStorage(file: Express.Multer.File): Promise<string> {
+        const fileName = `${randomUUID()}${this.getFileExtension(file)}`;
+        await fs.promises.writeFile(path.join(this.storageDir, fileName), file.buffer);
+        return `${this.serverUrl}/${this.it4788Prefix}/videos/${fileName}/stream`;
+    }
+
+    private getLocalFilePath(fileName: string): string {
+        if (!/^[0-9a-f-]+\.(mp4|mov|webm|jpg|jpeg|png|webp|bin)$/i.test(fileName)) {
+            throw new Error('Invalid local media identifier');
+        }
+
+        return path.join(this.storageDir, fileName);
+    }
+
+    private getContentType(fileName: string): string {
+        const contentTypes: Record<string, string> = {
+            '.mp4': 'video/mp4',
+            '.mov': 'video/quicktime',
+            '.webm': 'video/webm',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.png': 'image/png',
+            '.webp': 'image/webp',
+        };
+        return contentTypes[path.extname(fileName).toLowerCase()] || 'application/octet-stream';
+    }
+
+    private async getLocalMediaResponse(fileName: string, range?: string): Promise<Response> {
+        const filePath = this.getLocalFilePath(fileName);
+        const file = await fs.promises.readFile(filePath);
+        const headers = new Headers({
+            'Accept-Ranges': 'bytes',
+            'Content-Type': this.getContentType(fileName),
+        });
+
+        if (!range) {
+            headers.set('Content-Length', String(file.length));
+            return new Response(file, { status: 200, headers });
+        }
+
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+        if (!match) {
+            return new Response('Invalid range', { status: 416 });
+        }
+
+        const start = match[1] ? Number(match[1]) : 0;
+        const end = match[2] ? Math.min(Number(match[2]), file.length - 1) : file.length - 1;
+        if (
+            !Number.isSafeInteger(start) ||
+            !Number.isSafeInteger(end) ||
+            start > end ||
+            start >= file.length
+        ) {
+            return new Response('Range not satisfiable', {
+                status: 416,
+                headers: { 'Content-Range': `bytes */${file.length}` },
+            });
+        }
+
+        const partial = file.subarray(start, end + 1);
+        headers.set('Content-Length', String(partial.length));
+        headers.set('Content-Range', `bytes ${start}-${end}/${file.length}`);
+        return new Response(partial, { status: 206, headers });
     }
 
     private async uploadToCloudinary(file: Express.Multer.File): Promise<string> {
@@ -95,9 +203,13 @@ export class MediaService {
     }
 
     async uploadFile(file: Express.Multer.File): Promise<string> {
-        // if (this.useCloudinary) {
-        //     return this.uploadToCloudinary(file);
-        // }
+        if (this.useCloudinary) {
+            return this.uploadToCloudinary(file);
+        }
+
+        if (this.storageMode === 'local') {
+            return this.uploadToLocalStorage(file);
+        }
 
         const formData = new FormData();
 
@@ -135,9 +247,13 @@ export class MediaService {
      *   (cùng trick với thumbnail), trả về URL kèm ?is_thumb=true để proxy render đúng content-type.
      */
     async uploadImage(file: Express.Multer.File): Promise<string> {
-        // if (this.useCloudinary) {
-        //     return this.uploadToCloudinary(file);
-        // }
+        if (this.useCloudinary) {
+            return this.uploadToCloudinary(file);
+        }
+
+        if (this.storageMode === 'local') {
+            return this.uploadToLocalStorage(file);
+        }
 
         // Wrap ảnh thành mock video file để upload lên media server
         const mockFile: Express.Multer.File = {
@@ -174,6 +290,10 @@ export class MediaService {
     }
 
     async getVideoResponse(videoId: string, range?: string): Promise<Response> {
+        if (this.storageMode === 'local') {
+            return this.getLocalMediaResponse(videoId, range);
+        }
+
         const headers: Record<string, string> = {
             'X-WHAM-Subject': this.subject,
             'X-WHAM-Api-Key': this.apiKey,

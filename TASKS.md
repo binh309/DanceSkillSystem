@@ -57,8 +57,8 @@ Real checkpoint acceptance (`A1`/`A7`) remains independent of mock integration.
 
 | ID | Owner | Status | Task |
 | --- | --- | --- | --- |
-| C7 | Codex | TODO | Run PostgreSQL migrations and seed GV/HV/SystemBot users |
-| C8 | Codex | TODO | Make local media upload/download work without Cloudinary |
+| C7 | Codex | DONE | Run PostgreSQL migrations and seed GV/HV/SystemBot users |
+| C8 | Codex | DONE | Make local media upload/download work without Cloudinary |
 | C9 | Codex | TODO | Add durable AI job/reference artifact records |
 | C10 | Codex | TODO | Implement reference/grading orchestration and polling |
 | C11 | Codex | TODO | Persist mock score/comment/detailMistakes/artifacts |

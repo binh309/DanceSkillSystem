@@ -2,6 +2,9 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { MediaService } from '../../src/posts/media.service';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary } from 'cloudinary';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 
 jest.mock('cloudinary', () => ({
     v2: {
@@ -24,6 +27,7 @@ describe('MediaService', () => {
         CLOUDINARY_API_KEY: 'mock_c_key',
         CLOUDINARY_API_SECRET: 'mock_c_secret',
         USE_CLOUDINARY: 'true',
+        MEDIA_STORAGE_MODE: 'cloudinary',
     };
 
     beforeEach(async () => {
@@ -140,6 +144,62 @@ describe('MediaService', () => {
                     folder: 'mercari_media',
                 }),
                 expect.any(Function),
+            );
+        });
+    });
+
+    describe('local storage', () => {
+        let tempDir: string;
+        let localService: MediaService;
+
+        beforeEach(async () => {
+            tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'dance-skill-media-'));
+            const localConfig = new ConfigService({
+                MEDIA_STORAGE_MODE: 'local',
+                MEDIA_STORAGE_DIR: tempDir,
+                SERVER_URL: 'http://127.0.0.1:3000',
+                USE_CLOUDINARY: 'false',
+            });
+            localService = new MediaService(localConfig);
+        });
+
+        afterEach(async () => {
+            await fs.promises.rm(tempDir, { recursive: true, force: true });
+        });
+
+        it('stores and streams a complete video', async () => {
+            const content = Buffer.from('local-video-content');
+            const url = await localService.uploadFile({
+                buffer: content,
+                mimetype: 'video/mp4',
+                originalname: 'teacher.mp4',
+            } as Express.Multer.File);
+            const fileName = new URL(url).pathname.split('/').at(-2);
+
+            expect(fileName).toMatch(/^[0-9a-f-]+\.mp4$/);
+            const response = await localService.getVideoResponse(fileName!);
+            expect(response.status).toBe(200);
+            expect(response.headers.get('content-type')).toBe('video/mp4');
+            expect(Buffer.from(await response.arrayBuffer())).toEqual(content);
+        });
+
+        it('supports HTTP byte ranges', async () => {
+            const url = await localService.uploadFile({
+                buffer: Buffer.from('0123456789'),
+                mimetype: 'video/webm',
+                originalname: 'student.webm',
+            } as Express.Multer.File);
+            const fileName = new URL(url).pathname.split('/').at(-2);
+
+            const response = await localService.getVideoResponse(fileName!, 'bytes=2-5');
+            expect(response.status).toBe(206);
+            expect(response.headers.get('content-range')).toBe('bytes 2-5/10');
+            expect(Buffer.from(await response.arrayBuffer()).toString()).toBe('2345');
+        });
+
+        it('rejects path traversal identifiers', async () => {
+            await expect(localService.getVideoResponse('../secret.mp4')).rejects.toThrow(
+                'Invalid local media identifier',
             );
         });
     });

@@ -44,6 +44,10 @@ npm run prisma:seed
 npm run start:dev
 ```
 
+Uploaded videos and images are stored under `backend/storage/media/` in local
+development. The directory is ignored by Git. Cloudinary and the inherited
+remote media server are optional adapters and are not required for the MVP.
+
 The inherited API currently uses `http://127.0.0.1:3000/it4788`. The prefix is
 kept temporarily for compatibility and will be handled deliberately during the
 frontend integration.

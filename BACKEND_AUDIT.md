@@ -43,8 +43,8 @@ Use Node.js 22 LTS (at least 22.13) for the project. The audit machine had Node
 
 | Area | Current upstream behavior | Project action |
 | --- | --- | --- |
-| Database | PostgreSQL with 16 Prisma migrations and a SystemBot migration | Keep; rehearse a fresh migration/seed in C7 |
-| Media | Upload/stream relies on a separate `MEDIA_BASE_URL`; Cloudinary is optional | Add local filesystem media mode in C8; keep cloud mode optional |
+| Database | PostgreSQL with 16 Prisma migrations and a SystemBot migration | Fresh local migration and idempotent GV/HV/SystemBot seed passed in C7 |
+| Media | Upload/stream originally relied on a separate `MEDIA_BASE_URL` | Local filesystem upload/range-streaming implemented in C8; cloud adapters remain optional |
 | Search | Elasticsearch client is always created and startup may wait about 60 seconds | Make Elasticsearch optional so local startup is immediate |
 | Pose grading | Calls the older `/v1/pose-grade/jobs` flow, requires both views, and polls only three times | Replace with frozen `POST /v1/jobs` and `GET /v1/jobs/{jobId}` contract in C10 |
 | API prefix | Hardcoded as `/it4788` | Preserve temporarily for client compatibility, then expose/document the IT4409 route deliberately |
