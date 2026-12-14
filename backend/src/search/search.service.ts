@@ -1,5 +1,6 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { ElasticsearchService } from '@nestjs/elasticsearch';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service.ts';
 
 @Injectable()
@@ -10,12 +11,22 @@ export class SearchService implements OnModuleInit {
 
     private readonly USERS_INDEX = 'users';
 
+    private readonly enabled: boolean;
+
     constructor(
         private readonly elasticsearchService: ElasticsearchService,
         private readonly prisma: PrismaService,
-    ) {}
+        @Optional() configService?: ConfigService,
+    ) {
+        this.enabled = configService?.get<string>('ELASTICSEARCH_ENABLED') === 'true';
+    }
 
     async onModuleInit() {
+        if (!this.enabled) {
+            this.logger.log('Elasticsearch disabled; using PostgreSQL search fallback');
+            return;
+        }
+
         try {
             await this.waitForElasticsearch();
             await this.syncAll();
@@ -52,6 +63,10 @@ export class SearchService implements OnModuleInit {
     // ---- POSTS ----
 
     async indexPost(post: any) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.index({
                 index: this.POSTS_INDEX,
@@ -77,6 +92,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async updatePost(post: any) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.update({
                 index: 'posts',
@@ -94,6 +113,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async removePost(postId: string) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.delete({
                 index: 'posts',
@@ -109,6 +132,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async searchPosts(text: string, hashtags?: string[]) {
+        if (!this.enabled) {
+            return [];
+        }
+
         const must: any[] = [];
 
         if (text) {
@@ -152,6 +179,10 @@ export class SearchService implements OnModuleInit {
     // ---- USERS ----
 
     async indexUser(user: any) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.index({
                 index: this.USERS_INDEX,
@@ -176,6 +207,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async updateUser(user: any) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.update({
                 index: 'users',
@@ -193,6 +228,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async removeUser(userId: string) {
+        if (!this.enabled) {
+            return;
+        }
+
         try {
             await this.elasticsearchService.delete({
                 index: 'users',
@@ -207,6 +246,10 @@ export class SearchService implements OnModuleInit {
     }
 
     async searchUsers(text: string) {
+        if (!this.enabled) {
+            return [];
+        }
+
         try {
             const result = await this.elasticsearchService.search({
                 index: 'users',
@@ -230,6 +273,10 @@ export class SearchService implements OnModuleInit {
     private readonly BATCH_SIZE = 1000;
 
     async syncAll() {
+        if (!this.enabled) {
+            return;
+        }
+
         this.logger.log('Starting sync all data to Elasticsearch...');
 
         const postsCount = await this.syncPosts();

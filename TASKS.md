@@ -45,8 +45,8 @@ primary real pipeline.
 | C4 | Codex | TODO | Create `frontend/` React/Vite skeleton |
 | A3 | Antigravity | DONE | Create FastAPI `ai-service/` skeleton with health/job/artifact routes |
 | A4 | Antigravity | DONE | Implement deterministic `AI_MODE=mock` lifecycle and fixtures |
-| C5 | Codex | TODO | Add environment examples without secrets |
-| C6 | Codex | TODO | Add root development/run instructions |
+| C5 | Codex | DONE | Add environment examples without secrets |
+| C6 | Codex | DONE | Add root development/run instructions |
 
 Milestone M1: health check and mock job complete from a command-line client.
 

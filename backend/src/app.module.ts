@@ -14,11 +14,11 @@ import { SearchModule } from './search/search.module.ts';
 
 @Module({
     imports: [
-        SearchModule,
         ConfigModule.forRoot({
             isGlobal: true,
             envFilePath: '.env',
         }),
+        SearchModule,
         PrismaModule,
         EventsModule,
         AuthModule,
